@@ -157,3 +157,32 @@ Known issues:
 
 Next recommended task:
 - Visually inspect routes on desktop/mobile, then start Supabase auth setup.
+
+## 2026-06-02 - Claude Code
+
+Worked on:
+- Started Supabase auth setup (Phase 1, build-order step 3).
+- Installed Supabase packages.
+- Created the two Supabase client helpers (browser + server) using the @supabase/ssr cookie pattern.
+- Created `.env.local` with the project URL and publishable key (NOT committed; git-ignored).
+
+Files changed:
+- `package.json` / `package-lock.json` (added `@supabase/ssr`, `@supabase/supabase-js`)
+- `src/lib/supabase/client.ts` (new)
+- `src/lib/supabase/server.ts` (new)
+- `.env.local` (new, git-ignored, secrets — do not commit)
+
+Tested:
+- `npx tsc --noEmit` passes.
+- Not yet wired into any page; no runtime auth test yet.
+
+Important decisions:
+- Using the new Supabase publishable key (`sb_publishable_...`) as the value for `NEXT_PUBLIC_SUPABASE_ANON_KEY`. The new-style keys replace the legacy anon/service_role JWTs; the publishable key is browser-safe and relies on RLS.
+- Switched to a coach-style workflow at the owner's request: the agent explains and scaffolds, the owner writes most code. Hours and learning stay the owner's.
+
+Known issues:
+- No login page yet. Auth is not functional end-to-end.
+- RLS policies not set up yet on the database.
+
+Next recommended task:
+- Build the login page (`src/app/(auth)/login`). Decide email+password vs magic link first.

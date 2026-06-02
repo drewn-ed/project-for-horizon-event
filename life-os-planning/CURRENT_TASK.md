@@ -6,27 +6,36 @@ Phase 1 - App foundation
 
 ## Active Task
 
-Visually QA the app shell and prepare for Supabase auth.
+Build Supabase auth (build-order step 3). Foundation is done; next is the login page.
 
 ## Goal
 
-The static dashboard shell has been extracted and simple module routes now exist. The next task is to visually inspect the shell/routes, then prepare Supabase auth.
+Supabase client helpers and env are in place. The next task is a working login
+page so a user can sign in, then protect the dashboard routes with middleware.
+
+## Done So Far (auth)
+
+- Installed `@supabase/ssr` and `@supabase/supabase-js`.
+- Created `src/lib/supabase/client.ts` (browser client).
+- Created `src/lib/supabase/server.ts` (server client, cookie-based session).
+- Created `.env.local` (git-ignored) with project URL + publishable key.
 
 ## Next Concrete Steps
 
-1. Open `/`, `/daily`, `/projects`, `/habits`, `/health`, and `/money` in the browser.
-2. Check desktop and mobile layout.
-3. If the shell looks acceptable, start Supabase setup.
-4. If the shell has layout issues, fix those before auth.
+1. Decide auth method: email+password vs magic link.
+2. Build the login page under `src/app/(auth)/login/page.tsx`.
+3. Add middleware to protect `/`, `/daily`, `/projects`, `/habits`, `/health`, `/money`.
+4. Add logout.
+5. Manually test: log in, refresh stays logged in, log out, protected routes redirect.
 
 ## Current Decision
 
-Start with visible app structure before Supabase auth. The dashboard shell and module routes are implemented.
+Build visible auth before any database tables. Workflow is coach-style: the agent
+explains and scaffolds, the owner writes most of the code.
 
 ## Definition Of Done
 
-- Dashboard shell exists and is extracted into reusable files.
-- Static module routes exist.
-- `npm run lint` passes.
-- `npm run build` passes.
-- Next implementation task is clear.
+- A user can sign in and out.
+- Session persists across refresh.
+- Unauthenticated users are redirected away from dashboard routes.
+- `npm run lint` and `npm run build` pass.
